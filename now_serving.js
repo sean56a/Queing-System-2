@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ================= FLASH MESSAGE ================= */
   function showFlashMessage(message, type = "success") {
     const flash = document.createElement("div");
-    flash.className = flash-message ${type};
+    flash.className = `flash-message ${type}`;
     flash.textContent = message;
     document.body.appendChild(flash);
 
@@ -93,12 +93,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Promise.all([
       // Queueing always shows In Queue Now
-      fetch(fetch_queueing.php?department=${department}).then((r) =>
+      fetch(`fetch_queueing.php?department=${department}`).then((r) =>
         r.json()
       ),
 
       // Serving shows all current Serving items (do NOT auto-serve on refresh)
-      fetch(fetch_serving.php?department=${department}).then((r) => r.json()),
+      fetch(`fetch_serving.php?department=${department}`).then((r) => r.json()),
 
       // Completed
       fetch("fetch_completed.php", {
@@ -125,14 +125,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderList(containerEl, list, type) {
     containerEl.innerHTML = "";
     if (!list || list.length === 0) {
-      containerEl.innerHTML = <p class="empty">No ${type} requests.</p>;
+      containerEl.innerHTML = `<p class="empty">No ${type} requests.</p>`;
       return;
     }
 
     list.forEach((req) => {
       const div = document.createElement("div");
       div.className = "card";
-      div.id = req-${req.id};
+      div.id = `req-${req.id}`;
 
       div.innerHTML = `
         <span><strong>ID:</strong> ${req.id}</span>
@@ -142,18 +142,18 @@ document.addEventListener("DOMContentLoaded", () => {
         <span><strong>Status:</strong> ${req.status}</span>
         ${
           req.queueing_num
-            ? <span class="queue-number"><strong>Queue #:</strong> ${req.queueing_num}</span>
+            ? `<span class="queue-number"><strong>Queue #:</strong> ${req.queueing_num}</span>`
             : ""
         }
         ${
           req.serving_position
-            ? <span class="position"><strong>Position:</strong> ${req.serving_position}</span>
+            ? `<span class="position"><strong>Position:</strong> ${req.serving_position}</span>`
             : ""
         }
         <div class="actions">
           ${
             type === "queueing"
-              ? <button class="btn btn-serve" data-id="${req.id}">Serve</button>
+              ? `<button class="btn btn-serve" data-id="${req.id}">Serve</button>`
               : type === "serving"
               ? `<button class="btn btn-back" data-id="${req.id}">Back</button>
                  <button class="btn btn-claim" data-id="${req.id}">Complete</button>`
